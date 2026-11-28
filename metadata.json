@@ -1,0 +1,6 @@
+{
+  "name": "Misi 5: Kota Jaringan",
+  "description": "Media pembelajaran interaktif untuk murid SMP tentang koneksi jaringan dan perangkat jaringan komputer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
