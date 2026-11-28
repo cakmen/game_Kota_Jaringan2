@@ -184,7 +184,7 @@ export function MissionDashboard({ progress, onNavigate }: MissionDashboardProps
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>Kembali ke Beranda</span>
+          <span>Kembali ke Halaman Judul</span>
         </button>
 
         {canAccessArea('results', progress) && (

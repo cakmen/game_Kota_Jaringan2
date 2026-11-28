@@ -85,12 +85,21 @@ export default function App() {
     setScreen('dashboard');
   };
 
+  const handleGoHome = () => {
+    if (typeof window !== 'undefined' && window.history.length > 1) {
+      window.history.back();
+      return;
+    }
+    setScreen('title');
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <TopNav
         currentScreen={screen}
         completedStages={completedStages}
-        onGoHome={() => setScreen('title')}
+        onGoHome={handleGoHome}
+        onGoTitle={() => setScreen('title')}
         onGoDashboard={() => setScreen('dashboard')}
         onResetMission={handleResetMission}
       />
@@ -160,7 +169,7 @@ export default function App() {
             progress={progress}
             onRetryMission={handleResetMission}
             onBackToDashboard={() => setScreen('dashboard')}
-            onGoHome={() => setScreen('title')}
+            onGoHome={handleGoHome}
           />
         )}
       </div>

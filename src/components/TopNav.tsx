@@ -5,6 +5,7 @@ interface TopNavProps {
   currentScreen: ScreenView;
   completedStages: number;
   onGoHome: () => void;
+  onGoTitle: () => void;
   onGoDashboard: () => void;
   onResetMission: () => void;
 }
@@ -13,6 +14,7 @@ export function TopNav({
   currentScreen,
   completedStages,
   onGoHome,
+  onGoTitle,
   onGoDashboard,
   onResetMission,
 }: TopNavProps) {
@@ -24,7 +26,7 @@ export function TopNav({
         {/* Zone 1: Brand Title */}
         <button
           type="button"
-          onClick={onGoHome}
+          onClick={onGoTitle}
           className="text-left font-bold text-slate-900 tracking-tight whitespace-nowrap shrink-0 text-sm sm:text-lg hover:text-sky-700 transition-colors cursor-pointer"
         >
           <span className="sm:hidden">Kota Jaringan</span>
@@ -36,11 +38,7 @@ export function TopNav({
           <button
             type="button"
             onClick={onGoHome}
-            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-              currentScreen === 'title'
-                ? 'bg-sky-50 text-sky-700'
-                : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
-            }`}
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
           >
             <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
             <span>Beranda</span>
