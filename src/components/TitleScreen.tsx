@@ -1,12 +1,19 @@
-import { ArrowRight, Compass, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Compass, ShieldCheck } from 'lucide-react';
 import { CityMapIllustration } from './CityIllustration';
 
 interface TitleScreenProps {
   completedStages: number;
+  homeNotice: string | null;
   onStartMission: () => void;
+  onGoHome: () => void;
 }
 
-export function TitleScreen({ completedStages, onStartMission }: TitleScreenProps) {
+export function TitleScreen({
+  completedStages,
+  homeNotice,
+  onStartMission,
+  onGoHome,
+}: TitleScreenProps) {
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -47,16 +54,32 @@ export function TitleScreen({ completedStages, onStartMission }: TitleScreenProp
             </div>
           </div>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              data-start="true"
-              onClick={onStartMission}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-base font-semibold text-white bg-sky-600 hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 transition-colors cursor-pointer"
-            >
-              <span>{completedStages > 0 ? 'Lanjutkan Misi' : 'Mulai Misi'}</span>
-              <ArrowRight className="w-5 h-5" aria-hidden="true" />
-            </button>
+          <div className="pt-2 space-y-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                data-start="true"
+                onClick={onStartMission}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-base font-semibold text-white bg-sky-600 hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 transition-colors cursor-pointer"
+              >
+                <span>{completedStages > 0 ? 'Lanjutkan Misi' : 'Mulai Misi'}</span>
+                <ArrowRight className="w-5 h-5" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onGoHome}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                <span>Kembali ke Home</span>
+              </button>
+            </div>
+            {homeNotice && (
+              <p role="status" className="text-xs text-slate-500">
+                {homeNotice}
+              </p>
+            )}
           </div>
         </div>
 

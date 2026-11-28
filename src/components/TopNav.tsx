@@ -38,9 +38,10 @@ export function TopNav({
           <button
             type="button"
             onClick={onGoHome}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            title="Kembali ke Home / Beranda Lumi"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
           >
-            <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+            <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-600" aria-hidden="true" />
             <span>Beranda</span>
           </button>
 

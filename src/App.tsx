@@ -29,8 +29,41 @@ function loadSessionProgress(): MissionProgress {
   }
 }
 
+function getSafeQueryHomeUrl(): string | null {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(window.location.search);
+  const raw = params.get('home') ?? params.get('beranda') ?? params.get('back');
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function getExternalReferrer(): string | null {
+  if (typeof document === 'undefined' || !document.referrer) return null;
+  try {
+    const ref = new URL(document.referrer);
+    if (
+      (ref.protocol === 'http:' || ref.protocol === 'https:') &&
+      ref.href !== window.location.href
+    ) {
+      return ref.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export default function App() {
   const [progress, setProgress] = useState<MissionProgress>(() => loadSessionProgress());
+  const [homeNotice, setHomeNotice] = useState<string | null>(null);
   const [screen, setScreen] = useState<ScreenView>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -86,11 +119,34 @@ export default function App() {
   };
 
   const handleGoHome = () => {
-    if (typeof window !== 'undefined' && window.history.length > 1) {
+    if (typeof window === 'undefined') return;
+
+    const queryHome = getSafeQueryHomeUrl();
+    if (queryHome) {
+      window.location.assign(queryHome);
+      return;
+    }
+
+    if (window.history.length > 1) {
       window.history.back();
       return;
     }
+
+    const referrer = getExternalReferrer();
+    if (referrer) {
+      window.location.assign(referrer);
+      return;
+    }
+
+    if (window.opener && !window.opener.closed) {
+      window.close();
+      return;
+    }
+
     setScreen('title');
+    setHomeNotice(
+      'Jika game dibuka di tab baru, tutup tab ini atau tekan tombol Kembali di browser/Lumi untuk kembali ke beranda.'
+    );
   };
 
   return (
@@ -99,8 +155,14 @@ export default function App() {
         currentScreen={screen}
         completedStages={completedStages}
         onGoHome={handleGoHome}
-        onGoTitle={() => setScreen('title')}
-        onGoDashboard={() => setScreen('dashboard')}
+        onGoTitle={() => {
+          setHomeNotice(null);
+          setScreen('title');
+        }}
+        onGoDashboard={() => {
+          setHomeNotice(null);
+          setScreen('dashboard');
+        }}
         onResetMission={handleResetMission}
       />
 
@@ -108,7 +170,12 @@ export default function App() {
         {screen === 'title' && (
           <TitleScreen
             completedStages={completedStages}
-            onStartMission={() => setScreen('dashboard')}
+            homeNotice={homeNotice}
+            onStartMission={() => {
+              setHomeNotice(null);
+              setScreen('dashboard');
+            }}
+            onGoHome={handleGoHome}
           />
         )}
 
