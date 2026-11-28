@@ -6,12 +6,6 @@ import { Area1Connections } from './components/Area1Connections';
 import { Area2Devices } from './components/Area2Devices';
 import { Area3Crossword } from './components/Area3Crossword';
 import { MissionResults } from './components/MissionResults';
-import { LumiHomeModal } from './components/LumiHomeModal';
-import {
-  navigateToLumiHome,
-  resolveLumiHomeUrl,
-  saveLumiHomeUrl,
-} from './game/lumiNavigation';
 import {
   createInitialProgress,
   getCompletedStagesCount,
@@ -37,9 +31,6 @@ function loadSessionProgress(): MissionProgress {
 
 export default function App() {
   const [progress, setProgress] = useState<MissionProgress>(() => loadSessionProgress());
-  const [lumiHomeUrl, setLumiHomeUrl] = useState<string | null>(() => resolveLumiHomeUrl());
-  const [showLumiModal, setShowLumiModal] = useState(false);
-
   const [screen, setScreen] = useState<ScreenView>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -68,18 +59,18 @@ export default function App() {
   }, [screen]);
 
   useEffect(() => {
-    if (screen !== 'title' || showLumiModal) return;
+    if (screen !== 'title') return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Enter' || e.key === ' ') {
         const tag = (e.target as HTMLElement | null)?.tagName;
-        if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT') return;
+        if (tag === 'BUTTON' || tag === 'A') return;
         e.preventDefault();
         setScreen('dashboard');
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [screen, showLumiModal]);
+  }, [screen]);
 
   const completedStages = getCompletedStagesCount(progress);
 
@@ -94,24 +85,12 @@ export default function App() {
     setScreen('dashboard');
   };
 
-  const handleGoLumiHome = () => {
-    if (lumiHomeUrl) {
-      navigateToLumiHome(lumiHomeUrl);
-      return;
-    }
-
-    // Jika dibuka langsung tanpa parameter ?home= atau referrer Lumi, tampilkan pengaturan URL Lumi
-    setShowLumiModal(true);
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <TopNav
         currentScreen={screen}
         completedStages={completedStages}
-        lumiHomeUrl={lumiHomeUrl}
-        onGoLumiHome={handleGoLumiHome}
-        onGoGameStart={() => setScreen('title')}
+        onGoHome={() => setScreen('title')}
         onGoDashboard={() => setScreen('dashboard')}
         onResetMission={handleResetMission}
       />
@@ -120,9 +99,7 @@ export default function App() {
         {screen === 'title' && (
           <TitleScreen
             completedStages={completedStages}
-            lumiHomeUrl={lumiHomeUrl}
             onStartMission={() => setScreen('dashboard')}
-            onGoLumiHome={handleGoLumiHome}
           />
         )}
 
@@ -181,29 +158,12 @@ export default function App() {
         {screen === 'results' && (
           <MissionResults
             progress={progress}
-            lumiHomeUrl={lumiHomeUrl}
             onRetryMission={handleResetMission}
             onBackToDashboard={() => setScreen('dashboard')}
-            onGoLumiHome={handleGoLumiHome}
+            onGoHome={() => setScreen('title')}
           />
         )}
       </div>
-
-      {showLumiModal && (
-        <LumiHomeModal
-          initialUrl={lumiHomeUrl ?? ''}
-          onClose={() => setShowLumiModal(false)}
-          onGoGameStart={() => setScreen('title')}
-          onSaveAndGo={(validUrl) => {
-            const saved = saveLumiHomeUrl(validUrl);
-            if (saved) {
-              setLumiHomeUrl(saved);
-              setShowLumiModal(false);
-              navigateToLumiHome(saved);
-            }
-          }}
-        />
-      )}
     </div>
   );
 }

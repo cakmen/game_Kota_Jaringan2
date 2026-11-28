@@ -1,19 +1,12 @@
-import { ArrowLeft, ArrowRight, Compass, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Compass, ShieldCheck } from 'lucide-react';
 import { CityMapIllustration } from './CityIllustration';
 
 interface TitleScreenProps {
   completedStages: number;
-  lumiHomeUrl: string | null;
   onStartMission: () => void;
-  onGoLumiHome: () => void;
 }
 
-export function TitleScreen({
-  completedStages,
-  lumiHomeUrl,
-  onStartMission,
-  onGoLumiHome,
-}: TitleScreenProps) {
+export function TitleScreen({ completedStages, onStartMission }: TitleScreenProps) {
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -54,7 +47,7 @@ export function TitleScreen({
             </div>
           </div>
 
-          <div className="pt-2 flex flex-wrap items-center gap-3">
+          <div className="pt-2 flex flex-wrap items-center gap-4">
             <button
               type="button"
               data-start="true"
@@ -64,27 +57,6 @@ export function TitleScreen({
               <span>{completedStages > 0 ? 'Lanjutkan Misi' : 'Mulai Misi'}</span>
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </button>
-
-            {lumiHomeUrl ? (
-              <a
-                href={lumiHomeUrl}
-                target="_top"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors"
-              >
-                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                <span>Kembali ke Beranda Lumi</span>
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={onGoLumiHome}
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                <span>Kembali ke Beranda Lumi</span>
-              </button>
-            )}
           </div>
         </div>
 
