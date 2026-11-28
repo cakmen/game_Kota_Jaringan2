@@ -13,6 +13,7 @@ import {
   createInitialProgress,
   getCompletedStagesCount,
 } from './missionLogic';
+import { resolveLumiHomeUrl, sanitizeHttpUrl } from './lumiNavigation';
 
 test('crossword placement has zero errors, valid crossings, and full connectivity', () => {
   const result = validateCrosswordPlacement(CROSSWORD_ENTRIES);
@@ -99,3 +100,41 @@ test('score calculation returns accurate percentages and pass/retry threshold', 
   assert.equal(lowScore.finalScore, 41);
   assert.equal(lowScore.passed, false);
 });
+
+test('sanitizeHttpUrl accepts http/https and rejects javascript/invalid URLs', () => {
+  assert.equal(sanitizeHttpUrl('https://lumi.example.com/home'), 'https://lumi.example.com/home');
+  assert.equal(sanitizeHttpUrl('http://localhost:8080/'), 'http://localhost:8080/');
+  assert.equal(sanitizeHttpUrl('javascript:alert(1)'), null);
+  assert.equal(sanitizeHttpUrl('not-a-url'), null);
+});
+
+test('resolveLumiHomeUrl detects ?home= query param and external referrer safely', () => {
+  assert.equal(
+    resolveLumiHomeUrl({
+      search: '?home=https%3A%2F%2Flumi.sekolah.id%2Fberanda',
+      referrer: '',
+      currentOrigin: 'https://user.github.io',
+    }),
+    'https://lumi.sekolah.id/beranda'
+  );
+
+  assert.equal(
+    resolveLumiHomeUrl({
+      search: '',
+      referrer: 'https://lumi.sekolah.id/kelas',
+      currentOrigin: 'https://user.github.io',
+    }),
+    'https://lumi.sekolah.id/kelas'
+  );
+
+  // Same-origin referrer is ignored so internal reloads do not loop
+  assert.equal(
+    resolveLumiHomeUrl({
+      search: '',
+      referrer: 'https://user.github.io/misi5/',
+      currentOrigin: 'https://user.github.io',
+    }),
+    null
+  );
+});
+

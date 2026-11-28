@@ -1,20 +1,22 @@
-import { Award, Home, Map, RefreshCw, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Award, Map, RefreshCw, RotateCcw } from 'lucide-react';
 import { CityMapIllustration } from './CityIllustration';
 import { MISSION_SUMMARY_POINTS } from '../game/missionData';
 import { calculateScoreBreakdown, type MissionProgress } from '../game/missionLogic';
 
 interface MissionResultsProps {
   progress: MissionProgress;
+  lumiHomeUrl: string | null;
   onRetryMission: () => void;
   onBackToDashboard: () => void;
-  onGoHome: () => void;
+  onGoLumiHome: () => void;
 }
 
 export function MissionResults({
   progress,
+  lumiHomeUrl,
   onRetryMission,
   onBackToDashboard,
-  onGoHome,
+  onGoLumiHome,
 }: MissionResultsProps) {
   const score = calculateScoreBreakdown(progress);
 
@@ -130,14 +132,26 @@ export function MissionResults({
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={onGoHome}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-medium text-slate-700 transition-colors cursor-pointer"
-        >
-          <Home className="w-4 h-4" aria-hidden="true" />
-          <span>Beranda</span>
-        </button>
+        {lumiHomeUrl ? (
+          <a
+            href={lumiHomeUrl}
+            target="_top"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sm font-semibold text-sky-800 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Kembali ke Beranda Lumi</span>
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={onGoLumiHome}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sm font-semibold text-sky-800 transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Kembali ke Beranda Lumi</span>
+          </button>
+        )}
       </div>
     </main>
   );
